@@ -1,0 +1,638 @@
+
+/* Hero section */
+.hero {
+    background-color: #1e3a5f;
+    color: #ffffff;
+    padding: 85px 0;
+}
+
+.hero-content {
+    text-align: center;
+}
+
+.hero h1 {
+    font-size: 46px;
+    line-height: 1.2;
+    margin-bottom: 18px;
+}
+
+.hero p {
+    max-width: 600px;
+    margin: 0 auto 28px;
+    color: #dbe5f0;
+    font-size: 17px;
+}
+
+.hero a {
+    margin: 5px;
+}
+
+/* Statistics */
+.statistics {
+    padding-top: 40px;
+    padding-bottom: 40px;
+}
+
+.statistics h2 {
+    margin-bottom: 20px;
+}
+
+.stats-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.stat-card {
+    flex: 1 1 200px;
+    padding: 24px;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    box-shadow: var(--shadow);
+}
+
+.stat-card h3 {
+    font-size: 30px;
+    color: var(--primary);
+    margin-bottom: 5px;
+    overflow-wrap: anywhere;
+}
+
+.stat-card p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* Explorer section */
+.explore-section {
+    padding-top: 20px;
+    padding-bottom: 40px;
+}
+
+.section-heading {
+    margin-bottom: 22px;
+}
+
+.section-heading h2 {
+    font-size: 28px;
+    margin-bottom: 5px;
+}
+
+.section-heading p {
+    color: var(--muted);
+}
+
+/* Search and filters */
+.filter-form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 15px;
+    padding: 22px;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin-bottom: 25px;
+}
+
+.form-group {
+    flex: 1 1 160px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-group:first-child {
+    flex: 2 1 250px;
+}
+
+.form-group label {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.filter-form > button {
+    margin-top: 28px;
+    min-height: 49px;
+}
+
+/* Results header */
+.results-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+#results-count {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.view-buttons {
+    display: flex;
+    gap: 8px;
+}
+
+.view-btn {
+    padding: 7px 16px;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    background-color: var(--surface);
+    color: var(--text);
+    transition: background-color 0.2s;
+}
+
+.view-btn.active {
+    background-color: var(--accent);
+    color: #ffffff;
+    border-color: var(--accent);
+}
+
+/* Country cards */
+.countries-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+}
+
+.country-card {
+    display: flex;
+    flex-direction: column;
+    flex: 0 0 calc((100% - 72px) / 4);
+    min-width: 0;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: transform 0.2s, box-shadow 0.2s;
+    animation: fadeIn 0.4s ease;
+}
+
+.country-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+}
+
+.country-figure {
+    position: relative;
+}
+
+.country-flag {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    border-bottom: 1px solid var(--border);
+}
+
+.country-region {
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    background-color: #1e3a5f;
+    color: #ffffff;
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 12px;
+}
+
+.country-info {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 18px;
+}
+
+.country-name {
+    font-size: 20px;
+    margin-bottom: 14px;
+    color: var(--primary);
+}
+
+.country-facts {
+    list-style: none;
+    margin-bottom: 20px;
+}
+
+.country-facts li {
+    font-size: 14px;
+    margin-bottom: 7px;
+    overflow-wrap: anywhere;
+}
+
+.country-facts strong {
+    font-weight: bold;
+}
+
+.card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: auto;
+}
+
+.details-btn,
+.favorite-btn {
+    flex: 1 1 auto;
+    padding: 9px 10px;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: bold;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.details-btn {
+    background-color: var(--accent);
+    color: #ffffff;
+    border: 1px solid var(--accent);
+}
+
+.details-btn:hover {
+    background-color: #1d4ed8;
+}
+
+.favorite-btn {
+    background-color: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+}
+
+.favorite-btn:hover {
+    background-color: var(--background);
+}
+
+.favorite-btn.saved {
+    background-color: #166534;
+    color: #ffffff;
+    border-color: #166534;
+}
+
+/* List view */
+.countries-grid.list-layout {
+    flex-direction: column;
+}
+
+.list-layout .country-card {
+    flex: auto;
+    flex-direction: row;
+    width: 100%;
+}
+
+.list-layout .country-figure {
+    flex: 0 0 220px;
+}
+
+.list-layout .country-flag {
+    height: 100%;
+    min-height: 180px;
+}
+
+.list-layout .country-info {
+    flex: 1;
+}
+
+.list-layout .card-actions {
+    max-width: 350px;
+}
+
+/* Loading, error and empty states */
+.state-box {
+    text-align: center;
+    padding: 45px 20px;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.state-box h3 {
+    margin-bottom: 10px;
+}
+
+.state-box p {
+    color: var(--muted);
+    margin-bottom: 15px;
+}
+
+#error-state h3 {
+    color: var(--danger);
+}
+
+.spinner {
+    width: 38px;
+    height: 38px;
+    border: 4px solid var(--border);
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    margin: 0 auto 15px;
+    animation: spin 0.8s linear infinite;
+}
+
+/* Pagination */
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 18px;
+    margin-top: 30px;
+}
+
+.pagination button {
+    padding: 9px 18px;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    background-color: var(--surface);
+    color: var(--text);
+}
+
+.pagination button:not(:disabled):hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+#page-info {
+    font-size: 14px;
+    color: var(--muted);
+}
+
+/* Largest countries */
+.top-countries {
+    padding: 30px;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin-bottom: 40px;
+}
+
+.top-countries h2 {
+    margin-bottom: 8px;
+}
+
+.top-countries p {
+    color: var(--muted);
+    margin-bottom: 20px;
+}
+
+#largest-countries-list {
+    padding-left: 25px;
+}
+
+#largest-countries-list li {
+    padding: 10px;
+    border-bottom: 1px solid var(--border);
+}
+
+#largest-countries-list li:last-child {
+    border-bottom: none;
+}
+
+/* Country statistics table */
+.table-section {
+    padding-bottom: 30px;
+}
+
+.table-section h2 {
+    margin-bottom: 8px;
+}
+
+.table-section > p {
+    color: var(--muted);
+    margin-bottom: 20px;
+}
+
+.table-wrapper {
+    overflow-x: auto;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+table {
+    width: 100%;
+    min-width: 700px;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+caption {
+    padding: 15px;
+    color: var(--muted);
+    text-align: left;
+    font-size: 14px;
+}
+
+thead {
+    background-color: #1e3a5f;
+    color: #ffffff;
+}
+
+th,
+td {
+    padding: 14px 16px;
+    font-size: 14px;
+}
+
+td {
+    border-bottom: 1px solid var(--border);
+}
+
+tbody tr:hover {
+    background-color: var(--background);
+}
+
+td img {
+    width: 45px;
+    height: 30px;
+    object-fit: cover;
+    border-radius: 3px;
+}
+
+/* Country details dialog */
+.country-modal {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: 90%;
+    max-width: 650px;
+    max-height: 85vh;
+    overflow-y: auto;
+    padding: 30px;
+    background-color: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.country-modal[open] {
+    animation: fadeIn 0.25s ease;
+}
+
+.country-modal::backdrop {
+    background-color: rgba(0, 0, 0, 0.55);
+}
+
+.country-modal h2 {
+    margin-bottom: 20px;
+    padding-right: 70px;
+}
+
+.close-btn {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    padding: 6px 12px;
+    background-color: var(--background);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+}
+
+#modal-content img {
+    width: 100%;
+    max-height: 250px;
+    object-fit: contain;
+    margin-bottom: 20px;
+}
+
+#modal-content ul {
+    list-style: none;
+}
+
+#modal-content li {
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+/* Notifications */
+.toast {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    z-index: 200;
+    max-width: calc(100% - 50px);
+    padding: 14px 22px;
+    background-color: #1e3a5f;
+    color: #ffffff;
+    border-radius: 6px;
+    box-shadow: var(--shadow);
+    animation: fadeIn 0.3s ease;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Tablet screens */
+@media (max-width: 1100px) {
+    .country-card {
+        flex-basis: calc((100% - 48px) / 3);
+    }
+}
+
+@media (max-width: 800px) {
+    .country-card {
+        flex-basis: calc((100% - 24px) / 2);
+    }
+
+    .hero {
+        padding: 60px 0;
+    }
+
+    .hero h1 {
+        font-size: 36px;
+    }
+}
+
+/* Mobile screens */
+@media (max-width: 550px) {
+    .hero h1 {
+        font-size: 30px;
+    }
+
+    .hero p {
+        font-size: 15px;
+    }
+
+    .stat-card {
+        flex-basis: calc((100% - 20px) / 2);
+        padding: 16px;
+    }
+
+    .stat-card h3 {
+        font-size: 23px;
+    }
+
+    .filter-form {
+        flex-direction: column;
+    }
+
+    .form-group,
+    .form-group:first-child {
+        flex: auto;
+        width: 100%;
+    }
+
+    .filter-form > button {
+        width: 100%;
+        margin-top: 0;
+    }
+
+    .country-card {
+        flex-basis: 100%;
+    }
+
+    .country-flag {
+        height: 200px;
+    }
+
+    .list-layout .country-card {
+        flex-direction: column;
+    }
+
+    .list-layout .country-figure {
+        flex: auto;
+    }
+
+    .list-layout .country-flag {
+        height: 200px;
+    }
+
+    .top-countries {
+        padding: 20px;
+    }
+
+    .country-modal {
+        padding: 20px;
+    }
+
+    .pagination {
+        gap: 10px;
+    }
+
+    .pagination button {
+        padding: 8px 12px;
+    }
+}

@@ -1,0 +1,463 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Explore countries and discover information about the world.">
+
+    <title>World Explorer | Countries</title>
+
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/explore.css">
+
+    <script src="js/config.js" defer></script>
+    <script src="js/common.js" defer></script>
+    <script src="js/explore.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Header and Navigation -->
+    <header class="header">
+        <nav class="navbar container" aria-label="Main navigation">
+
+            <a href="index.html" class="logo">
+                World Explorer
+            </a>
+
+            <ul class="nav-links">
+                <li>
+                    <a href="index.html" class="active" aria-current="page">
+                        Explore
+                    </a>
+                </li>
+
+                <li><a href="compare.html">Compare</a></li>
+                <li><a href="weather.html">Weather</a></li>
+                <li><a href="planner.html">Travel Planner</a></li>
+                <li><a href="favorites.html">Favorites</a></li>
+            </ul>
+
+            <button type="button" id="theme-toggle">
+                Dark Mode
+            </button>
+
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container hero-content">
+
+                <h1>Explore the World</h1>
+
+                <p>
+                    Search for countries and discover their capitals,
+                    populations, languages, and more.
+                </p>
+
+                <a href="#explore" class="primary-btn">
+                    Explore Countries
+                </a>
+
+                <a href="#country-table" class="secondary-btn">
+                    View Statistics
+                </a>
+
+            </div>
+        </section>
+
+        <!-- World Statistics -->
+        <section class="statistics container">
+
+            <h2>World Statistics</h2>
+
+            <div class="stats-grid">
+
+                <article class="stat-card">
+                    <h3 id="total-countries">--</h3>
+                    <p>Countries</p>
+                </article>
+
+                <article class="stat-card">
+                    <h3 id="total-regions">--</h3>
+                    <p>Regions</p>
+                </article>
+
+                <article class="stat-card">
+                    <h3 id="total-population">--</h3>
+                    <p>Total Population</p>
+                </article>
+
+                <article class="stat-card">
+                    <h3 id="total-favorites">0</h3>
+                    <p>Favorites</p>
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- Country Explorer -->
+        <section id="explore" class="explore-section container">
+
+            <div class="section-heading">
+                <h2>Explore Countries</h2>
+                <p>Search, filter, and view country information.</p>
+            </div>
+
+            <!-- Search and Filter Form -->
+            <form id="search-form" class="filter-form" novalidate>
+
+                <div class="form-group">
+
+                    <label for="country-search">
+                        Country Name
+                    </label>
+
+                    <input
+                        type="search"
+                        id="country-search"
+                        name="country"
+                        placeholder="Enter country name"
+                        required
+                        minlength="2"
+                        maxlength="60"
+                        aria-describedby="search-error">
+
+                    <small
+                        id="search-error"
+                        class="error-message"
+                        aria-live="polite">
+                    </small>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="region-filter">
+                        Region
+                    </label>
+
+                    <select id="region-filter" name="region">
+                        <option value="all">All Regions</option>
+                        <option value="Africa">Africa</option>
+                        <option value="Americas">Americas</option>
+                        <option value="Asia">Asia</option>
+                        <option value="Europe">Europe</option>
+                        <option value="Oceania">Oceania</option>
+                        <option value="Antarctic">Antarctic</option>
+                    </select>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="sort-filter">
+                        Sort By
+                    </label>
+
+                    <select id="sort-filter" name="sort">
+                        <option value="name-asc">Name (A-Z)</option>
+                        <option value="name-desc">Name (Z-A)</option>
+                        <option value="population">Population</option>
+                        <option value="area">Area</option>
+                    </select>
+
+                </div>
+
+                <button type="submit" class="primary-btn">
+                    Search
+                </button>
+
+                <button
+                    type="reset"
+                    id="reset-btn"
+                    class="secondary-btn">
+                    Reset
+                </button>
+
+            </form>
+
+            <!-- Results Header -->
+            <div class="results-header">
+
+                <p id="results-count" aria-live="polite">
+                    No countries loaded yet.
+                </p>
+
+                <div class="view-buttons">
+
+                    <button
+                        type="button"
+                        id="grid-view"
+                        class="view-btn active"
+                        aria-pressed="true">
+                        Grid
+                    </button>
+
+                    <button
+                        type="button"
+                        id="list-view"
+                        class="view-btn"
+                        aria-pressed="false">
+                        List
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- Loading State -->
+            <div id="loading-state" class="state-box" role="status" hidden>
+
+                <div class="spinner"></div>
+
+                <p>Loading countries...</p>
+
+            </div>
+
+            <!-- Error State -->
+            <div id="error-state" class="state-box" role="alert" hidden>
+
+                <h3>Unable to Load Countries</h3>
+
+                <p id="api-error-message">
+                    Please check your internet connection and try again.
+                </p>
+
+                <button
+                    type="button"
+                    id="retry-btn"
+                    class="primary-btn">
+                    Try Again
+                </button>
+
+            </div>
+
+            <!-- Empty State -->
+            <div id="empty-state" class="state-box" role="status" hidden>
+
+                <h3>No Countries Found</h3>
+
+                <p>
+                    Try another country name or change the selected region.
+                </p>
+
+            </div>
+
+            <!-- Country Cards -->
+            <div id="countries-grid" class="countries-grid">
+                <!-- Cards are added using JavaScript -->
+            </div>
+
+            <!-- Pagination -->
+            <div id="pagination" class="pagination" hidden>
+
+                <button type="button" id="prev-page">
+                    Previous
+                </button>
+
+                <span id="page-info" aria-live="polite">
+                    Page 1
+                </span>
+
+                <button type="button" id="next-page">
+                    Next
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- Largest Countries -->
+        <section class="top-countries container">
+
+            <h2>Largest Countries by Area</h2>
+
+            <p>The five largest countries in the world by area.</p>
+
+            <ol id="largest-countries-list">
+                <!-- List items are added using JavaScript -->
+            </ol>
+
+        </section>
+
+        <!-- Countries Table -->
+        <section id="country-table" class="table-section container">
+
+            <h2>Country Statistics</h2>
+
+            <p>Detailed information about the displayed countries.</p>
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <caption>Countries in the current results</caption>
+
+                    <thead>
+                        <tr>
+                            <th scope="col">Flag</th>
+                            <th scope="col">Country</th>
+                            <th scope="col">Capital</th>
+                            <th scope="col">Region</th>
+                            <th scope="col">Population</th>
+                            <th scope="col">Area (km²)</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="countries-table-body">
+                        <!-- Table rows are added using JavaScript -->
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Country Details Dialog -->
+    <dialog
+        id="country-modal"
+        class="country-modal"
+        aria-labelledby="modal-title">
+
+        <button
+            type="button"
+            id="close-modal"
+            class="close-btn"
+            aria-label="Close country details">
+            Close
+        </button>
+
+        <h2 id="modal-title">Country Details</h2>
+
+        <div id="modal-content">
+            <!-- Country details are added using JavaScript -->
+        </div>
+
+    </dialog>
+
+    <!-- Country Card Template -->
+    <template id="country-card-template">
+
+        <article class="country-card">
+
+            <figure class="country-figure">
+
+                <img class="country-flag" alt="">
+
+                <figcaption class="country-region"></figcaption>
+
+            </figure>
+
+            <div class="country-info">
+
+                <h3 class="country-name"></h3>
+
+                <ul class="country-facts">
+
+                    <li>
+                        <strong>Capital:</strong>
+                        <span class="country-capital"></span>
+                    </li>
+
+                    <li>
+                        <strong>Population:</strong>
+                        <span class="country-population"></span>
+                    </li>
+
+                    <li>
+                        <strong>Area:</strong>
+                        <span class="country-area"></span>
+                    </li>
+
+                </ul>
+
+                <div class="card-actions">
+
+                    <button type="button" class="details-btn">
+                        View Details
+                    </button>
+
+                    <button
+                        type="button"
+                        class="favorite-btn"
+                        aria-pressed="false">
+                        Add to Favorites
+                    </button>
+
+                </div>
+
+            </div>
+
+        </article>
+
+    </template>
+
+    <!-- Notification -->
+    <div id="toast" class="toast" role="status" hidden></div>
+
+    <!-- Footer -->
+    <footer class="footer">
+
+        <div class="container footer-content">
+
+            <div>
+
+                <h3>World Explorer</h3>
+
+                <p>
+                    A web application for exploring countries
+                    and discovering information about the world.
+                </p>
+
+            </div>
+
+            <div>
+
+                <h3>Quick Links</h3>
+
+                <ul>
+                    <li><a href="#explore">Explore Countries</a></li>
+                    <li><a href="#country-table">Statistics</a></li>
+                    <li><a href="compare.html">Compare Countries</a></li>
+                    <li><a href="favorites.html">Favorites</a></li>
+                </ul>
+
+            </div>
+
+            <div>
+
+                <h3>Data Source</h3>
+
+                <a
+                    href="https://restcountries.com/"
+                    target="_blank"
+                    rel="noopener noreferrer">
+                    REST Countries API
+                </a>
+
+                <p>Web Programming Course Project</p>
+
+            </div>
+
+        </div>
+
+        <p class="copyright">
+            &copy; 2026 World Explorer. All rights reserved.
+        </p>
+
+    </footer>
+
+</body>
+
+</html>

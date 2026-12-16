@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Check the current weather and the seven-day forecast for any city in the world.">
+
+    <title>World Explorer | Weather</title>
+
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/weather.css">
+
+    <script src="js/common.js" defer></script>
+    <script src="js/weather.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Header and Navigation -->
+    <header class="header">
+        <nav class="navbar container" aria-label="Main navigation">
+
+            <a href="index.html" class="logo">
+                World Explorer
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Explore</a></li>
+                <li><a href="compare.html">Compare</a></li>
+                <li>
+                    <a href="weather.html" class="active" aria-current="page">
+                        Weather
+                    </a>
+                </li>
+                <li><a href="planner.html">Travel Planner</a></li>
+                <li><a href="favorites.html">Favorites</a></li>
+            </ul>
+
+            <button type="button" id="theme-toggle">
+                Dark Mode
+            </button>
+
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container hero-content">
+
+                <h1>Weather Around the World</h1>
+
+                <p>
+                    Search for any city to see its current conditions
+                    and a seven-day forecast before you travel.
+                </p>
+
+                <a href="#weather-search" class="primary-btn">
+                    Search the Weather
+                </a>
+
+            </div>
+        </section>
+
+        <!-- City Search -->
+        <section id="weather-search" class="search-section container">
+
+            <div class="section-heading">
+                <h2>Search a City</h2>
+                <p>Type a city name, or let the browser find your location.</p>
+            </div>
+
+            <form id="weather-form" class="weather-form" novalidate>
+
+                <div class="form-group">
+
+                    <label for="city-input">
+                        City Name
+                    </label>
+
+                    <input
+                        type="search"
+                        id="city-input"
+                        name="city"
+                        placeholder="Enter city name"
+                        required
+                        minlength="2"
+                        maxlength="60"
+                        autocomplete="off"
+                        aria-describedby="city-error">
+
+                    <small
+                        id="city-error"
+                        class="error-message"
+                        aria-live="polite">
+                    </small>
+
+                </div>
+
+                <button type="submit" class="primary-btn">
+                    Get Weather
+                </button>
+
+                <button
+                    type="button"
+                    id="location-btn"
+                    class="secondary-btn">
+                    Use My Location
+                </button>
+
+            </form>
+
+            <p
+                id="location-message"
+                class="location-message"
+                role="status"
+                hidden>
+            </p>
+
+            <!-- Loading State -->
+            <div id="loading-state" class="state-box" role="status" hidden>
+
+                <div class="spinner"></div>
+
+                <p>Loading weather data...</p>
+
+            </div>
+
+            <!-- Error State -->
+            <div id="error-state" class="state-box" role="alert" hidden>
+
+                <h3>Unable to Load the Weather</h3>
+
+                <p id="api-error-message">
+                    Please check your internet connection and try again.
+                </p>
+
+                <button
+                    type="button"
+                    id="retry-btn"
+                    class="primary-btn">
+                    Try Again
+                </button>
+
+            </div>
+
+            <!-- Empty State -->
+            <div id="empty-state" class="state-box" role="status" hidden>
+
+                <h3>No City Found</h3>
+
+                <p>
+                    Check the spelling, or try a larger city nearby.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- Current Conditions -->
+        <section id="current" class="current-section container">
+
+            <div class="section-heading">
+                <h2>Current Conditions</h2>
+                <p id="place-line" aria-live="polite">
+                    Search for a city to see the weather.
+                </p>
+            </div>
+
+            <div id="current-card" class="current-card" hidden>
+
+                <figure class="current-figure">
+
+                    <span id="current-icon" class="weather-icon"></span>
+
+                    <figcaption id="current-caption">
+                        Weather icon
+                    </figcaption>
+
+                </figure>
+
+                <div class="current-body">
+
+                    <p id="current-temp" class="current-temp">--</p>
+
+                    <p id="current-condition" class="current-condition">
+                        --
+                    </p>
+
+                    <div class="current-actions">
+
+                        <button
+                            type="button"
+                            id="save-btn"
+                            class="save-btn"
+                            aria-pressed="false"
+                            hidden>
+                            Save City
+                        </button>
+
+                    </div>
+
+                    <div class="stats-grid">
+
+                        <article class="stat-card">
+                            <h3 id="stat-feels">--</h3>
+                            <p>Feels Like</p>
+                        </article>
+
+                        <article class="stat-card">
+                            <h3 id="stat-wind">--</h3>
+                            <p>Wind Speed</p>
+                        </article>
+
+                        <article class="stat-card">
+                            <h3 id="stat-humidity">--</h3>
+                            <p>Humidity</p>
+                        </article>
+
+                    </div>
+
+                    <ul class="current-facts">
+                        <li>
+                            <strong>Local time:</strong>
+                            <span id="fact-time">--</span>
+                        </li>
+                        <li>
+                            <strong>Coordinates:</strong>
+                            <span id="fact-coordinates">--</span>
+                        </li>
+                        <li>
+                            <strong>Timezone:</strong>
+                            <span id="fact-timezone">--</span>
+                        </li>
+                    </ul>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Seven Day Forecast -->
+        <section id="forecast" class="forecast-section container">
+
+            <div class="section-heading">
+                <h2>Seven-Day Forecast</h2>
+                <p>Daily highs and lows for the selected city.</p>
+            </div>
+
+            <div id="forecast-card" class="table-wrapper" hidden>
+
+                <table>
+
+                    <caption id="forecast-caption">
+                        Seven-day forecast
+                    </caption>
+
+                    <thead>
+                        <tr>
+                            <th scope="col">Day</th>
+                            <th scope="col">Date</th>
+                            <th scope="col">Weather</th>
+                            <th scope="col">High (°C)</th>
+                            <th scope="col">Low (°C)</th>
+                            <th scope="col">Rain</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="forecast-body">
+                        <!-- Table rows are added using JavaScript -->
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <!-- Recent and Saved Cities -->
+        <section id="places" class="places-section container">
+
+            <div class="section-heading">
+                <h2>Your Cities</h2>
+                <p>Recently searched cities and the ones you saved.</p>
+            </div>
+
+            <div class="places-grid">
+
+                <!-- Recently searched cities -->
+                <article class="place-card">
+
+                    <div class="place-heading">
+
+                        <h3>Recently Searched</h3>
+
+                        <button
+                            type="button"
+                            id="clear-recent"
+                            class="link-btn">
+                            Clear All
+                        </button>
+
+                    </div>
+
+                    <p id="recent-empty" class="place-empty">
+                        No cities searched yet.
+                    </p>
+
+                    <ul id="recent-list" class="place-list">
+                        <!-- List items are added using JavaScript -->
+                    </ul>
+
+                </article>
+
+                <!-- Saved cities -->
+                <article class="place-card">
+
+                    <div class="place-heading">
+
+                        <h3>Saved Cities</h3>
+
+                        <span id="saved-count" class="place-badge">
+                            0 saved
+                        </span>
+
+                    </div>
+
+                    <p id="saved-empty" class="place-empty">
+                        No saved cities yet. Search a city and save it.
+                    </p>
+
+                    <ul id="saved-list" class="place-list">
+                        <!-- List items are added using JavaScript -->
+                    </ul>
+
+                </article>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Notification -->
+    <div id="toast" class="toast" role="status" hidden></div>
+
+    <!-- Footer -->
+    <footer class="footer">
+
+        <div class="container footer-content">
+
+            <div>
+
+                <h3>World Explorer</h3>
+
+                <p>
+                    A web application for exploring countries,
+                    checking the weather, and planning trips.
+                </p>
+
+            </div>
+
+            <div>
+
+                <h3>Quick Links</h3>
+
+                <ul>
+                    <li><a href="#weather-search">Search a City</a></li>
+                    <li><a href="#current">Current Conditions</a></li>
+                    <li><a href="#forecast">Seven-Day Forecast</a></li>
+                    <li><a href="index.html">Explore Countries</a></li>
+                </ul>
+
+            </div>
+
+            <div>
+
+                <h3>Data Source</h3>
+
+                <a
+                    href="https://open-meteo.com/"
+                    target="_blank"
+                    rel="noopener noreferrer">
+                    Open-Meteo API
+                </a>
+
+                <p>Web Programming Course Project</p>
+
+            </div>
+
+        </div>
+
+        <p class="copyright">
+            &copy; 2026 World Explorer. All rights reserved.
+        </p>
+
+    </footer>
+
+</body>
+
+</html>

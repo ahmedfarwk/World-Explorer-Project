@@ -1,12 +1,12 @@
-// Get the page elements
+
 const form = document.querySelector('#addForm');
 const input = document.querySelector('#countryName');
 const addButton = document.querySelector('#addButton');
 const errorText = document.querySelector('#error');
 const statusText = document.querySelector('#status');
 
-let countries = []; // all countries from the API
-let selected = [];  // countries chosen by the user
+let countries = []; 
+let selected = [];  
 
 // Get the countries from the API (GET request with a query parameter)
 async function loadCountries() {

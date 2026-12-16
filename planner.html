@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Plan your trips: choose a country, set your dates and organize your activities.">
+
+    <title>World Explorer | Travel Planner</title>
+
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/planner.css">
+
+    <script src="js/config.js" defer></script>
+    <script src="js/common.js" defer></script>
+    <script src="js/planner.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Header and Navigation -->
+    <header class="header">
+        <nav class="navbar container" aria-label="Main navigation">
+
+            <a href="index.html" class="logo">
+                World Explorer
+            </a>
+
+            <ul class="nav-links">
+                <li>
+                    <a href="index.html">
+                        Explore
+                    </a>
+                </li>
+
+                <li><a href="compare.html">Compare</a></li>
+                <li><a href="weather.html">Weather</a></li>
+                <li>
+                    <a href="planner.html" class="active" aria-current="page">
+                        Travel Planner
+                    </a>
+                </li>
+                <li><a href="favorites.html">Favorites</a></li>
+            </ul>
+
+            <button type="button" id="theme-toggle">
+                Dark Mode
+            </button>
+
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container hero-content">
+
+                <h1>Plan Your Next Trip</h1>
+
+                <p>
+                    Choose a destination, set your travel dates
+                    and organize everything you want to do.
+                </p>
+
+                <a href="#plan-section" class="primary-btn">
+                    Plan a Trip
+                </a>
+
+                <a href="#trips-section" class="secondary-btn">
+                    View My Trips
+                </a>
+
+            </div>
+        </section>
+
+        <!-- Trip Overview -->
+        <section class="statistics container">
+
+            <h2>Trip Overview</h2>
+
+            <div class="stats-grid">
+
+                <article class="stat-card">
+                    <h3 id="stat-trips">0</h3>
+                    <p>Planned Trips</p>
+                </article>
+
+                <article class="stat-card">
+                    <h3 id="stat-countries">0</h3>
+                    <p>Countries</p>
+                </article>
+
+                <article class="stat-card">
+                    <h3 id="stat-activities">0</h3>
+                    <p>Activities</p>
+                </article>
+
+                <article class="stat-card">
+                    <h3 id="stat-days">0</h3>
+                    <p>Travel Days</p>
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- Plan a Trip -->
+        <section id="plan-section" class="explore-section container">
+
+            <div class="section-heading">
+                <h2 id="form-title">Plan a New Trip</h2>
+                <p>Search for a country, then choose your dates and activities.</p>
+            </div>
+
+            <!-- Country Search Form -->
+            <form id="search-form" class="filter-form" novalidate>
+
+                <div class="form-group">
+
+                    <label for="country-search">
+                        Country Name
+                    </label>
+
+                    <input
+                        type="search"
+                        id="country-search"
+                        name="country"
+                        placeholder="Enter country name"
+                        required
+                        minlength="2"
+                        maxlength="60"
+                        autocomplete="off"
+                        aria-describedby="search-error">
+
+                    <small
+                        id="search-error"
+                        class="error-message"
+                        aria-live="polite">
+                    </small>
+
+                </div>
+
+                <button type="submit" id="search-btn" class="primary-btn" disabled>
+                    Search
+                </button>
+
+                <button type="reset" id="reset-btn" class="secondary-btn">
+                    Reset
+                </button>
+
+            </form>
+
+            <div class="plan-layout">
+
+                <!-- Destination -->
+                <div class="destination-panel">
+
+                    <!-- Favorites saved on the other pages -->
+                    <div id="favorites-picker" class="favorites-picker" hidden>
+                        <p>Or choose one of your favorite countries:</p>
+                        <ul id="favorites-chips" class="chips"></ul>
+                    </div>
+
+                    <!-- Loading State -->
+                    <div id="loading-state" class="state-box" role="status" hidden>
+                        <div class="spinner"></div>
+                        <p>Loading data, please wait...</p>
+                    </div>
+
+                    <!-- Error State -->
+                    <div id="error-state" class="state-box" role="alert" hidden>
+                        <h3>Unable to Load Countries</h3>
+                        <p id="api-error-message">
+                            Unable to connect. Please try again.
+                        </p>
+                        <button type="button" id="retry-btn" class="primary-btn">
+                            Try Again
+                        </button>
+                    </div>
+
+                    <!-- Empty State -->
+                    <div id="empty-state" class="state-box" role="status" hidden>
+                        <h3>No Countries Found</h3>
+                        <p>No results found. Try another country name.</p>
+                    </div>
+
+                    <!-- Search Results -->
+                    <div id="results-box" class="results-box" hidden>
+                        <p id="results-count" class="results-count" aria-live="polite"></p>
+                        <ul id="search-results" class="search-results"></ul>
+                    </div>
+
+                    <!-- Selected Country -->
+                    <article id="selected-country" class="country-card" hidden>
+
+                        <figure class="country-figure">
+                            <img id="selected-flag" class="country-flag" src="" alt="">
+                            <figcaption id="selected-region" class="country-region"></figcaption>
+                        </figure>
+
+                        <div class="country-info">
+
+                            <h3 id="selected-name" class="country-name"></h3>
+
+                            <ul class="country-facts">
+                                <li><strong>Capital:</strong> <span id="selected-capital"></span></li>
+                                <li><strong>Population:</strong> <span id="selected-population"></span></li>
+                                <li><strong>Currency:</strong> <span id="selected-currency"></span></li>
+                                <li><strong>Languages:</strong> <span id="selected-languages"></span></li>
+                            </ul>
+
+                            <div class="card-actions">
+                                <button type="button" id="favorite-btn" class="favorite-btn" aria-pressed="false">
+                                    Add to Favorites
+                                </button>
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+                <!-- Trip Details Form -->
+                <form id="trip-form" class="filter-form trip-form" novalidate>
+
+                    <div class="form-group full-width">
+                        <p id="selected-label" class="selected-label">
+                            No country selected yet.
+                        </p>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="start-date">Start Date</label>
+                        <input type="date" id="start-date" name="start-date" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="end-date">End Date</label>
+                        <input type="date" id="end-date" name="end-date" required>
+                    </div>
+
+                    <div class="form-group full-width">
+
+                        <label for="activity-input">Activities</label>
+
+                        <div class="activity-row">
+                            <input
+                                type="text"
+                                id="activity-input"
+                                name="activity"
+                                placeholder="e.g. Visit the museum"
+                                maxlength="60"
+                                autocomplete="off">
+
+                            <button type="button" id="add-activity-btn" class="secondary-btn">
+                                Add
+                            </button>
+                        </div>
+
+                        <small class="hint">
+                            Drag an activity or use the arrows to change the order.
+                        </small>
+
+                        <ul id="activity-list" class="activity-list"></ul>
+
+                    </div>
+
+                    <div class="form-group full-width">
+                        <small id="trip-error" class="error-message" aria-live="polite"></small>
+                    </div>
+
+                    <div class="form-actions full-width">
+
+                        <button type="submit" id="save-trip-btn" class="primary-btn">
+                            Save Trip
+                        </button>
+
+                        <button type="button" id="cancel-edit-btn" class="secondary-btn" hidden>
+                            Cancel Edit
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </section>
+
+        <!-- Saved Trips Table -->
+        <section id="trips-section" class="table-section container">
+
+            <h2>My Trips</h2>
+
+            <p id="trips-count">0 trips planned.</p>
+
+            <!-- Empty State -->
+            <div id="trips-empty" class="state-box" role="status">
+                <h3>No Trips Yet</h3>
+                <p>Plan your first trip using the form above.</p>
+            </div>
+
+            <div id="trips-table-wrapper" class="table-wrapper" hidden>
+
+                <table class="trips-table">
+
+                    <caption>
+                        Your planned trips, ordered by start date.
+                    </caption>
+
+                    <thead>
+                        <tr>
+                            <th scope="col">Destination</th>
+                            <th scope="col">Dates</th>
+                            <th scope="col">Days</th>
+                            <th scope="col">Activities</th>
+                            <th scope="col">Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="trips-table-body">
+                        <!-- Rows are added using JavaScript -->
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Delete confirmation -->
+    <dialog id="confirm-dialog" class="confirm-modal" aria-labelledby="confirm-title">
+        <h2 id="confirm-title">Delete Trip?</h2>
+        <p id="confirm-text"></p>
+
+        <div class="form-actions">
+            <button type="button" id="confirm-delete-btn" class="primary-btn danger-btn">
+                Delete
+            </button>
+            <button type="button" id="confirm-cancel-btn" class="secondary-btn">
+                Cancel
+            </button>
+        </div>
+    </dialog>
+
+    <!-- Notification -->
+    <div id="toast" class="toast" role="status" hidden></div>
+
+    <!-- Footer -->
+    <footer class="footer">
+
+        <div class="container footer-content">
+
+            <div>
+
+                <h3>World Explorer</h3>
+
+                <p>
+                    A web application for exploring countries
+                    and discovering information about the world.
+                </p>
+
+            </div>
+
+            <div>
+
+                <h3>Quick Links</h3>
+
+                <ul>
+                    <li><a href="#plan-section">Plan a Trip</a></li>
+                    <li><a href="#trips-section">My Trips</a></li>
+                    <li><a href="index.html">Explore Countries</a></li>
+                    <li><a href="favorites.html">Favorites</a></li>
+                </ul>
+
+            </div>
+
+            <div>
+
+                <h3>Data Source</h3>
+
+                <a
+                    href="https://restcountries.com/"
+                    target="_blank"
+                    rel="noopener noreferrer">
+                    REST Countries API
+                </a>
+
+                <p>Web Programming Course Project</p>
+
+            </div>
+
+        </div>
+
+        <p class="copyright">
+            &copy; 2026 World Explorer. All rights reserved.
+        </p>
+
+    </footer>
+
+</body>
+
+</html>

@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Save countries, add notes, and track the ones you visited.">
+    <title>World Explorer | Favorites</title>
+
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/favorites.css">
+    <link rel="stylesheet" href="css/explore.css">
+
+    <script src="js/config.js" defer></script>
+    <script src="js/common.js" defer></script>
+    <script src="js/favorites.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Header and Navigation -->
+    <header class="header">
+        <nav class="navbar container" aria-label="Main navigation">
+            <a href="index.html" class="logo">World Explorer</a>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Explore</a></li>
+                <li><a href="compare.html">Compare</a></li>
+                <li><a href="weather.html">Weather</a></li>
+                <li><a href="planner.html">Travel Planner</a></li>
+                <li>
+                    <a href="favorites.html" class="active" aria-current="page">Favorites</a>
+                </li>
+            </ul>
+
+            <button type="button" id="theme-toggle">Dark Mode</button>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- Page Heading -->
+        <section class="page-hero">
+            <div class="container">
+                <h1>My Countries</h1>
+                <p>Save countries, add notes, and track the ones you visited.</p>
+                <a href="#add-section" class="primary-btn">Add a Country</a>
+                <a href="#visited-section" class="secondary-btn">Visited List</a>
+            </div>
+        </section>
+
+        <!-- Summary -->
+        <section class="summary container">
+            <article class="stat-card">
+                <h3 id="count-total">0</h3>
+                <p>Saved</p>
+            </article>
+            <article class="stat-card">
+                <h3 id="count-want">0</h3>
+                <p>Want to Visit</p>
+            </article>
+            <article class="stat-card">
+                <h3 id="count-visited">0</h3>
+                <p>Visited</p>
+            </article>
+        </section>
+
+        <!-- Add a country from the API -->
+        <section id="add-section" class="panel container">
+            <h2>Add a Country</h2>
+            <p class="muted">Search by name and save it to your list.</p>
+
+            <form id="add-form" class="inline-form" novalidate>
+                <div class="form-group">
+                    <label for="add-search">Country Name</label>
+                    <input type="search" id="add-search" placeholder="Enter country name"
+                        required minlength="2" maxlength="60" aria-describedby="add-error">
+                    <small id="add-error" class="error-message" aria-live="polite"></small>
+                </div>
+                <button type="submit" class="primary-btn">Search</button>
+            </form>
+
+            <div id="api-loading" class="state-box" role="status" hidden>
+                <div class="spinner"></div>
+                <p>Loading data, please wait...</p>
+            </div>
+
+            <div id="api-error" class="state-box" role="alert" hidden>
+                <h3>Unable to Connect</h3>
+                <p id="api-error-message">Please check your connection and try again.</p>
+                <button type="button" id="api-retry" class="primary-btn">Try Again</button>
+            </div>
+
+            <div id="api-empty" class="state-box" role="status" hidden>
+                <h3>No Results Found</h3>
+                <p>Try a different country name.</p>
+            </div>
+
+            <ul id="api-results" class="api-results"></ul>
+        </section>
+
+        <!-- Saved countries -->
+        <section id="saved-section" class="panel container">
+            <h2>Saved Countries</h2>
+
+            <form id="filter-form" class="inline-form" novalidate>
+                <div class="form-group">
+                    <label for="fav-search">Search Saved</label>
+                    <input type="search" id="fav-search" placeholder="Filter by name" maxlength="60">
+                </div>
+                <div class="form-group">
+                    <label for="status-filter">Status</label>
+                    <select id="status-filter">
+                        <option value="all">All</option>
+                        <option value="want">Want to Visit</option>
+                        <option value="visited">Visited</option>
+                    </select>
+                </div>
+                <button type="reset" id="filter-reset" class="secondary-btn">Reset</button>
+            </form>
+
+            <p id="results-count" class="muted" aria-live="polite"></p>
+
+            <div id="fav-empty" class="state-box" role="status" hidden>
+                <h3>Nothing Saved Yet</h3>
+                <p>Add a country above, or press Add to Favorites on the Explore page.</p>
+            </div>
+
+            <div id="fav-grid" class="fav-grid"></div>
+        </section>
+
+        <!-- Table -->
+        <section id="table-section" class="panel container">
+            <h2>Status Overview</h2>
+
+            <div class="table-wrapper">
+                <table>
+                    <caption>Saved countries and their status</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Flag</th>
+                            <th scope="col">Country</th>
+                            <th scope="col">Capital</th>
+                            <th scope="col">Status</th>
+                            <th scope="col">Note</th>
+                        </tr>
+                    </thead>
+                    <tbody id="fav-table-body"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Visited list -->
+        <section id="visited-section" class="panel container">
+            <h2>Countries I Visited</h2>
+            <ol id="visited-list"></ol>
+            <p id="visited-empty" class="muted">No visited countries yet. Change a country's status to Visited.</p>
+        </section>
+
+    </main>
+
+    <!-- Edit dialog -->
+    <dialog id="edit-modal" class="edit-modal" aria-labelledby="edit-title">
+        <h2 id="edit-title">Edit Country</h2>
+
+        <form id="edit-form" novalidate>
+            <div class="form-group">
+                <label for="edit-status">Status</label>
+                <select id="edit-status">
+                    <option value="want">Want to Visit</option>
+                    <option value="visited">Visited</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="edit-note">Note</label>
+                <textarea id="edit-note" rows="4" maxlength="200"
+                    aria-describedby="edit-error"></textarea>
+                <small id="edit-error" class="error-message" aria-live="polite"></small>
+            </div>
+
+            <div class="modal-actions">
+                <button type="submit" class="primary-btn">Save Changes</button>
+                <button type="button" id="edit-cancel" class="secondary-btn">Cancel</button>
+            </div>
+        </form>
+    </dialog>
+
+    <!-- Card template -->
+    <template id="fav-card-template">
+        <article class="fav-card">
+            <figure class="fav-figure">
+                <img class="fav-flag" alt="">
+                <figcaption class="fav-status"></figcaption>
+            </figure>
+            <div class="fav-info">
+                <h3 class="fav-name"></h3>
+                <p class="fav-capital"></p>
+                <p class="fav-note"></p>
+                <div class="card-actions">
+                    <button type="button" class="edit-btn">Edit</button>
+                    <button type="button" class="remove-btn">Remove</button>
+                </div>
+            </div>
+        </article>
+    </template>
+
+    <div id="toast" class="toast" role="status" hidden></div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <div>
+                <h3>World Explorer</h3>
+                <p>A web application for exploring countries and discovering information about the world.</p>
+            </div>
+            <div>
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#add-section">Add a Country</a></li>
+                    <li><a href="#table-section">Status Overview</a></li>
+                    <li><a href="compare.html">Compare Countries</a></li>
+                    <li><a href="index.html">Explore</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3>Data Source</h3>
+                <a href="https://restcountries.com/" target="_blank" rel="noopener noreferrer">REST Countries API</a>
+                <p>Web Programming Course Project</p>
+            </div>
+        </div>
+        <p class="copyright">&copy; 2026 World Explorer. All rights reserved.</p>
+    </footer>
+
+</body>
+
+</html>

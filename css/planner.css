@@ -1,0 +1,750 @@
+/*
+ * Travel Planner page styles.
+ *
+ * The shared components (hero, statistics, forms, cards, states, table,
+ * toast, dialog and animations) use the SAME class names and values as
+ * explore.css, so the page looks like the rest of the project.
+ * They are repeated here only because they currently live in explore.css
+ * and not in global.css. Colors come from the variables in global.css.
+ */
+
+/* Hero section */
+.hero {
+    background-color: #1e3a5f;
+    color: #ffffff;
+    padding: 85px 0;
+}
+
+.hero-content {
+    text-align: center;
+}
+
+.hero h1 {
+    font-size: 46px;
+    line-height: 1.2;
+    margin-bottom: 18px;
+}
+
+.hero p {
+    max-width: 600px;
+    margin: 0 auto 28px;
+    color: #dbe5f0;
+    font-size: 17px;
+}
+
+.hero a {
+    margin: 5px;
+}
+
+/* Statistics */
+.statistics {
+    padding-top: 40px;
+    padding-bottom: 40px;
+}
+
+.statistics h2 {
+    margin-bottom: 20px;
+}
+
+.stats-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.stat-card {
+    flex: 1 1 200px;
+    padding: 24px;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    box-shadow: var(--shadow);
+}
+
+.stat-card h3 {
+    font-size: 30px;
+    color: var(--primary);
+    margin-bottom: 5px;
+    overflow-wrap: anywhere;
+}
+
+.stat-card p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* Plan section */
+.explore-section {
+    padding-top: 20px;
+    padding-bottom: 40px;
+}
+
+.section-heading {
+    margin-bottom: 22px;
+}
+
+.section-heading h2 {
+    font-size: 28px;
+    margin-bottom: 5px;
+}
+
+.section-heading p {
+    color: var(--muted);
+}
+
+/* Forms */
+.filter-form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 15px;
+    padding: 22px;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin-bottom: 25px;
+}
+
+.form-group {
+    flex: 1 1 160px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.form-group:first-child {
+    flex: 2 1 250px;
+}
+
+.form-group label {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+#search-form > button {
+    margin-top: 28px;
+    min-height: 49px;
+}
+
+/* Two columns: destination and trip details */
+.plan-layout {
+    display: flex;
+    align-items: flex-start;
+    gap: 24px;
+}
+
+.destination-panel {
+    flex: 1 1 0;
+    min-width: 0;
+}
+
+.trip-form {
+    flex: 1 1 0;
+    min-width: 0;
+    margin-bottom: 0;
+}
+
+.trip-form .form-group,
+.trip-form .form-group:first-child {
+    flex: 1 1 160px;
+}
+
+.trip-form .form-group.full-width,
+.trip-form .form-actions.full-width {
+    flex: 1 1 100%;
+}
+
+.selected-label {
+    padding: 12px 14px;
+    background-color: var(--background);
+    border-left: 4px solid var(--accent);
+    border-radius: 4px;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
+
+.form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.hint {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* Favorites chips */
+.favorites-picker {
+    margin-bottom: 20px;
+}
+
+.favorites-picker p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    list-style: none;
+}
+
+.chip {
+    padding: 6px 14px;
+    background-color: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    font-size: 13px;
+    transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.chip:hover,
+.chip.selected {
+    background-color: var(--accent);
+    color: #ffffff;
+    border-color: var(--accent);
+}
+
+/* Loading, error and empty states */
+.state-box {
+    text-align: center;
+    padding: 45px 20px;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.state-box h3 {
+    margin-bottom: 10px;
+}
+
+.state-box p {
+    color: var(--muted);
+    margin-bottom: 15px;
+}
+
+#error-state h3 {
+    color: var(--danger);
+}
+
+.spinner {
+    width: 38px;
+    height: 38px;
+    border: 4px solid var(--border);
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    margin: 0 auto 15px;
+    animation: spin 0.8s linear infinite;
+}
+
+/* Search results */
+.results-box {
+    margin-bottom: 20px;
+}
+
+.results-count {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.search-results {
+    list-style: none;
+    max-height: 240px;
+    overflow-y: auto;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+.search-results li + li {
+    border-top: 1px solid var(--border);
+}
+
+.result-btn {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 10px 14px;
+    background-color: var(--surface);
+    color: var(--text);
+    text-align: left;
+    font-size: 14px;
+    transition: background-color 0.2s;
+}
+
+.result-btn:hover {
+    background-color: var(--background);
+}
+
+.result-btn img {
+    width: 45px;
+    height: 30px;
+    object-fit: cover;
+    border-radius: 3px;
+}
+
+/* Selected country card */
+.country-card {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: transform 0.2s, box-shadow 0.2s;
+    animation: fadeIn 0.4s ease;
+}
+
+.country-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+}
+
+.country-figure {
+    position: relative;
+}
+
+.country-flag {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    border-bottom: 1px solid var(--border);
+}
+
+.country-region {
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    background-color: #1e3a5f;
+    color: #ffffff;
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 12px;
+}
+
+.country-info {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 18px;
+}
+
+.country-name {
+    font-size: 20px;
+    margin-bottom: 14px;
+    color: var(--primary);
+}
+
+.country-facts {
+    list-style: none;
+    margin-bottom: 20px;
+}
+
+.country-facts li {
+    font-size: 14px;
+    margin-bottom: 7px;
+    overflow-wrap: anywhere;
+}
+
+.card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: auto;
+}
+
+.favorite-btn,
+.details-btn,
+.delete-btn {
+    flex: 1 1 auto;
+    padding: 9px 10px;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: bold;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.favorite-btn {
+    background-color: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+}
+
+.favorite-btn:hover {
+    background-color: var(--background);
+}
+
+.favorite-btn.saved {
+    background-color: #166534;
+    color: #ffffff;
+    border-color: #166534;
+}
+
+.details-btn {
+    background-color: var(--accent);
+    color: #ffffff;
+    border: 1px solid var(--accent);
+}
+
+.details-btn:hover {
+    background-color: #1d4ed8;
+}
+
+.delete-btn {
+    background-color: var(--surface);
+    color: var(--danger);
+    border: 1px solid var(--danger);
+}
+
+.delete-btn:hover,
+.danger-btn {
+    background-color: var(--danger);
+    color: #ffffff;
+    border-color: var(--danger);
+}
+
+.danger-btn:hover {
+    background-color: #b91c1c;
+}
+
+/* Activities */
+.activity-row {
+    display: flex;
+    gap: 10px;
+}
+
+.activity-list {
+    list-style: none;
+    margin-top: 6px;
+}
+
+.activity-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+    padding: 8px 10px;
+    background-color: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    transition: transform 0.2s, opacity 0.2s, border-color 0.2s;
+    animation: fadeIn 0.3s ease;
+}
+
+.activity-item.dragging {
+    position: relative;
+    z-index: 5;
+    opacity: 0.9;
+    box-shadow: var(--shadow);
+    transition: none;
+    animation: none;
+}
+
+.activity-item.drop-target {
+    border-color: var(--accent);
+    border-style: dashed;
+}
+
+/* touch-action: none lets a finger drag the handle without scrolling */
+.drag-handle {
+    padding: 6px 4px;
+    color: var(--muted);
+    cursor: grab;
+    user-select: none;
+    touch-action: none;
+}
+
+.activity-text {
+    flex: 1;
+    min-width: 0;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.activity-item input {
+    flex: 1;
+    min-width: 0;
+}
+
+.activity-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+.small-btn {
+    padding: 5px 9px;
+    background-color: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: bold;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.small-btn:hover:not(:disabled) {
+    background-color: var(--accent);
+    color: #ffffff;
+    border-color: var(--accent);
+}
+
+.small-btn.remove:hover:not(:disabled) {
+    background-color: var(--danger);
+    border-color: var(--danger);
+}
+
+/* Trips table */
+.table-section {
+    padding-bottom: 30px;
+}
+
+.table-section h2 {
+    margin-bottom: 8px;
+}
+
+.table-section > p {
+    color: var(--muted);
+    margin-bottom: 20px;
+}
+
+.table-wrapper {
+    overflow-x: auto;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+.trips-table {
+    width: 100%;
+    min-width: 700px;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.trips-table caption {
+    padding: 15px;
+    color: var(--muted);
+    text-align: left;
+    font-size: 14px;
+}
+
+.trips-table thead {
+    background-color: #1e3a5f;
+    color: #ffffff;
+}
+
+.trips-table th,
+.trips-table td {
+    padding: 14px 16px;
+    font-size: 14px;
+}
+
+.trips-table td {
+    border-bottom: 1px solid var(--border);
+}
+
+.trips-table tbody tr:hover {
+    background-color: var(--background);
+}
+
+.trips-table td img {
+    width: 45px;
+    height: 30px;
+    object-fit: cover;
+    border-radius: 3px;
+}
+
+.destination-cell {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: bold;
+}
+
+.row-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.row-actions button {
+    flex: 0 0 auto;
+    padding: 8px 12px;
+}
+
+.details-row td {
+    background-color: var(--background);
+}
+
+.details-row ol {
+    padding-left: 22px;
+}
+
+.trips-table tr.removing {
+    animation: slideOut 0.3s ease forwards;
+}
+
+/* Delete confirmation dialog (same look as the country dialog) */
+.confirm-modal {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: 90%;
+    max-width: 420px;
+    padding: 30px;
+    background-color: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.confirm-modal[open] {
+    animation: fadeIn 0.25s ease;
+}
+
+.confirm-modal::backdrop {
+    background-color: rgba(0, 0, 0, 0.55);
+}
+
+.confirm-modal h2 {
+    margin-bottom: 12px;
+}
+
+.confirm-modal p {
+    margin-bottom: 20px;
+    color: var(--muted);
+    overflow-wrap: anywhere;
+}
+
+/* Notifications */
+.toast {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    z-index: 200;
+    max-width: calc(100% - 50px);
+    padding: 14px 22px;
+    background-color: #1e3a5f;
+    color: #ffffff;
+    border-radius: 6px;
+    box-shadow: var(--shadow);
+    animation: fadeIn 0.3s ease;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes slideOut {
+    to {
+        opacity: 0;
+        transform: translateX(40px);
+    }
+}
+
+/* Tablet screens */
+@media (max-width: 900px) {
+    .plan-layout {
+        flex-direction: column;
+    }
+
+    .destination-panel,
+    .trip-form {
+        flex: none;
+        width: 100%;
+    }
+
+    .trip-form {
+        margin-top: 24px;
+    }
+}
+
+@media (max-width: 800px) {
+    .hero {
+        padding: 60px 0;
+    }
+
+    .hero h1 {
+        font-size: 36px;
+    }
+}
+
+/* Mobile screens */
+@media (max-width: 550px) {
+    .hero h1 {
+        font-size: 30px;
+    }
+
+    .hero p {
+        font-size: 15px;
+    }
+
+    .stat-card {
+        flex-basis: calc((100% - 20px) / 2);
+        padding: 16px;
+    }
+
+    .stat-card h3 {
+        font-size: 23px;
+    }
+
+    .filter-form {
+        flex-direction: column;
+    }
+
+    .form-group,
+    .form-group:first-child,
+    .trip-form .form-group,
+    .trip-form .form-group:first-child,
+    .trip-form .form-group.full-width,
+    .trip-form .form-actions.full-width {
+        flex: none;
+        width: 100%;
+    }
+
+    #search-form > button {
+        width: 100%;
+        margin-top: 0;
+    }
+
+    .activity-row {
+        flex-direction: column;
+    }
+
+    .country-flag {
+        height: 200px;
+    }
+
+    .confirm-modal {
+        padding: 20px;
+    }
+}

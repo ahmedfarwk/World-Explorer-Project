@@ -12,11 +12,11 @@ Built with **HTML5, CSS3 and Vanilla JavaScript only** (no frameworks, no librar
 
 | # | Name | Page | Files |
 |---|------|------|-------|
-| 1 | [Name] | Country Explorer | `index.html`, `css/explore.css`, `js/explore.js` |
-| 2 | [Name] | Country Comparison | `compare.html`, `css/compare.css`, `js/compare.js` |
-| 3 | [Name] | Weather Dashboard | `weather.html`, `css/weather.css`, `js/weather.js` |
-| 4 | [Name] | Travel Planner | `planner.html`, `css/planner.css`, `js/planner.js` |
-| 5 | [Name] | Favorites & Saved Countries | `favorites.html`, `css/favorites.css`, `js/favorites.js` |
+| 1 | Ahmed Farouk | Country Explorer | `index.html`, `css/explore.css`, `js/explore.js` |
+| 2 | Dalia Mostafa | Country Comparison | `compare.html`, `css/compare.css`, `js/compare.js` |
+| 3 | Asmaa Khamis | Weather Dashboard | `weather.html`, `css/weather.css`, `js/weather.js` |
+| 4 | Abuelmagd | Travel Planner | `planner.html`, `css/planner.css`, `js/planner.js` |
+| 5 | Khaled Elsawy | Favorites & Saved Countries | `favorites.html`, `css/favorites.css`, `js/favorites.js` |
 
 Shared files: `css/global.css` (colors, typography, navigation bar, footer, buttons, inputs, dark mode) and `js/common.js` (dark mode toggle).
 
@@ -50,7 +50,7 @@ The five pages work together through the browser's LocalStorage. For example, a 
 - Loading, error and empty states.
 
 ### 2. Country Comparison (`compare.html`)
-- [To be completed by Member 2: choose countries with a form, validation that prevents choosing the same country twice, dynamic comparison table, add and remove countries from the comparison.]
+- [To be completed by Dalia Mostafa: choose countries with a form, validation that prevents choosing the same country twice, dynamic comparison table, add and remove countries from the comparison.]
 
 ### 3. Weather Dashboard (`weather.html`)
 - Search for a city (validated); the city is found with the Open-Meteo Geocoding API.
@@ -218,11 +218,11 @@ The Travel Planner page was additionally tested with automated browser tests (Ch
 
 | Member | Contribution |
 |--------|--------------|
-| [Name 1] | Country Explorer page: country cards and paging, search, region filter and sorting, details dialog, statistics, results table, largest countries list, favorites button |
-| [Name 2] | Country Comparison page: [describe] |
-| [Name 3] | Weather Dashboard page: city search, current conditions, seven-day forecast table, recent and saved cities, geolocation |
-| [Name 4] | Travel Planner page: destination search and country card, trip form and validation, activities (add, edit, remove, reorder), trips table with create / edit / delete, LocalStorage saving, connection with the shared favorites |
-| [Name 5] | Favorites page: add countries from the API, cards, filtering, status and notes, status overview table, visited list |
+| Ahmed Farouk | Country Explorer page: country cards and paging, search, region filter and sorting, details dialog, statistics, results table, largest countries list, favorites button |
+| Dalia Mostafa | Country Comparison page: [describe] |
+| Asmaa Khamis | Weather Dashboard page: city search, current conditions, seven-day forecast table, recent and saved cities, geolocation |
+| Abuelmagd | Travel Planner page: destination search and country card, trip form and validation, activities (add, edit, remove, reorder), trips table with create / edit / delete, LocalStorage saving, connection with the shared favorites |
+| Khaled Elsawy | Favorites page: add countries from the API, cards, filtering, status and notes, status overview table, visited list |
 
 ---
 

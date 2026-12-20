@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Compare Countries</title>
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/compare.css">
+  <script src="js/compare.js" defer></script>
+</head>
+<body>
+  <header id="top">
+    <h1>World Explorer</h1>
+    <nav>
+      <a href="index.html">Explore</a>
+      <a href="compare.html">Compare</a>
+      <a href="weather.html">Weather</a>
+      <a href="planner.html">Planner</a>
+      <a href="favorites.html">Favorites</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="panel">
+      <div class="top-bar">
+        <h2>Compare countries</h2>
+        <form id="addForm">
+          <input type="text" id="countryName" list="options" placeholder="Type to add country" autofocus>
+          <datalist id="options"></datalist>
+          <input type="submit" id="addButton" value="Add">
+        </form>
+      </div>
+
+      <ul class="toggles">
+        <li><label><input type="checkbox" value="flag" checked> Flag</label></li>
+        <li><label><input type="checkbox" value="capital" checked> Capital</label></li>
+        <li><label><input type="checkbox" value="region" checked> Region</label></li>
+        <li><label><input type="checkbox" value="population" checked> Population</label></li>
+        <li><label><input type="checkbox" value="area" checked> Area</label></li>
+      </ul>
+
+      <p id="error"></p>
+      <p id="status">Loading data, please wait...</p>
+
+      <div class="table-box">
+        <table>
+          <thead>
+            <tr>
+              <th class="flag">Flag</th>
+              <th>Country <button data-key="name" data-order="1">&#9650;</button><button data-key="name" data-order="-1">&#9660;</button></th>
+              <th class="capital">Capital <button data-key="capital" data-order="1">&#9650;</button><button data-key="capital" data-order="-1">&#9660;</button></th>
+              <th class="region">Region <button data-key="region" data-order="1">&#9650;</button><button data-key="region" data-order="-1">&#9660;</button></th>
+              <th class="population">Population <button data-key="population" data-order="1">&#9650;</button><button data-key="population" data-order="-1">&#9660;</button></th>
+              <th class="area">Area <button data-key="area" data-order="1">&#9650;</button><button data-key="area" data-order="-1">&#9660;</button></th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
+      <p id="empty">No countries selected yet.</p>
+      <a href="#top">Back to the top</a>
+    </section>
+  </main>
+
+  <footer>Data: countries.dev | Flags: flagcdn.com</footer>
+</body>
+</html>

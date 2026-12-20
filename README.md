@@ -12,11 +12,11 @@ Built with **HTML5, CSS3 and Vanilla JavaScript only** (no frameworks, no librar
 
 | # | Name | Page | Files |
 |---|------|------|-------|
-| 1 | [Name] | Country Explorer | `index.html`, `css/explore.css`, `js/explore.js` |
-| 2 | [Name] | Country Comparison | `compare.html`, `css/compare.css`, `js/compare.js` |
-| 3 | [Name] | Weather Dashboard | `weather.html`, `css/weather.css`, `js/weather.js` |
-| 4 | [Name] | Travel Planner | `planner.html`, `css/planner.css`, `js/planner.js` |
-| 5 | [Name] | Favorites & Saved Countries | `favorites.html`, `css/favorites.css`, `js/favorites.js` |
+| 1 | Ahmed Farouk | Country Explorer | `index.html`, `css/explore.css`, `js/explore.js` |
+| 2 | Dalia Mostafa | Country Comparison | `compare.html`, `css/compare.css`, `js/compare.js` |
+| 3 | Asmaa Khamis | Weather Dashboard | `weather.html`, `css/weather.css`, `js/weather.js` |
+| 4 | Abuelmagd | Travel Planner | `planner.html`, `css/planner.css`, `js/planner.js` |
+| 5 | Khaled Elsawy | Favorites & Saved Countries | `favorites.html`, `css/favorites.css`, `js/favorites.js` |
 
 Shared files: `css/global.css` (colors, typography, navigation bar, footer, buttons, inputs, dark mode) and `js/common.js` (dark mode toggle).
 
@@ -50,7 +50,12 @@ The five pages work together through the browser's LocalStorage. For example, a 
 - Loading, error and empty states.
 
 ### 2. Country Comparison (`compare.html`)
-- [To be completed by Member 2: choose countries with a form, validation that prevents choosing the same country twice, dynamic comparison table, add and remove countries from the comparison.]
+- Add countries with a form: type a name (suggestions come from a `datalist` filled by the API) and press *Add*.
+- Validation with friendly messages: at least 2 letters, no result, more than one match, country already added, and a maximum of 4 countries.
+- Dynamic comparison table with flag, capital, region, population and area; countries can be removed one by one.
+- Sort the table by any column (ascending or descending).
+- Check boxes to show or hide table columns.
+- Loading, error and empty states.
 
 ### 3. Weather Dashboard (`weather.html`)
 - Search for a city (validated); the city is found with the Open-Meteo Geocoding API.
@@ -84,7 +89,9 @@ The five pages work together through the browser's LocalStorage. For example, a 
 
 | API | Used for | Link |
 |-----|----------|------|
-| REST Countries | Countries, flags, capitals, populations, languages, currencies (Explore, Compare, Travel Planner, Favorites) | https://restcountries.com/ |
+| REST Countries | Countries, flags, capitals, populations, languages, currencies (Explore, Travel Planner, Favorites) | https://restcountries.com/ |
+| Countries.dev | Country list for the comparison table (Compare), no key needed | https://countries.dev/ |
+| FlagCDN | Flag images (Compare) | https://flagcdn.com/ |
 | Open-Meteo Geocoding | Finding a city and its coordinates (Weather) | https://open-meteo.com/en/docs/geocoding-api |
 | Open-Meteo Forecast | Current weather and 7-day forecast (Weather) | https://open-meteo.com/en/docs |
 | Geolocation API (browser) | Current location (Weather) | https://developer.mozilla.org/en-US/docs/Web/API/Geolocation_API |
@@ -96,7 +103,7 @@ GET https://api.restcountries.com/countries/v5?limit=100&offset=0&response_field
 Authorization: Bearer <API_KEY>
 ```
 
-The Weather page sends GET requests to the Open-Meteo APIs (no key needed).
+The Compare page sends a GET request to Countries.dev with the `fields` query parameter, and the Weather page sends GET requests to the Open-Meteo APIs (neither needs a key).
 
 **API key:** the REST Countries API needs a key. The key is kept in `js/config.js`, which is listed in `.gitignore` and is **not** uploaded to the repository.
 
@@ -149,7 +156,7 @@ World-Explorer-Project/
    (This file is ignored by Git, so every team member creates it on their own computer.)
 3. Open the project folder with a local server, for example the **Live Server** extension of VS Code, and open `index.html`.
 
-Without `js/config.js` the pages that use REST Countries show the error state ("API key not found"). The Weather page does not need a key.
+Without `js/config.js` the pages that use REST Countries show the error state ("API key not found"). The Weather and Compare pages do not need a key.
 
 ---
 
@@ -201,14 +208,14 @@ Technical constraints: plain HTML, CSS and JavaScript only; no frameworks or lib
 ## Team Workflow
 
 - One GitHub repository, one branch per member: `feature/explore`, `feature/compare`, `feature/weather`, `feature/planner`, `feature/favorites`.
-- [Confirm: each member opened a Pull Request into `main` after finishing and testing their page.]
+- A finished and tested page is merged into `main` through a Pull Request.
 - Shared decisions: the common design (`global.css`), the same navigation menu on every page, and the LocalStorage key names and data structures listed above.
 
 ---
 
 ## Testing
 
-[Confirm and complete: each member tested their own page at desktop and phone widths and checked the loading, error and empty states. List the browsers and devices the team used.]
+Each member tested their own page by hand at desktop and phone widths (using the browser's device mode) and checked the loading, error and empty states, valid and invalid form input, and the shared LocalStorage data between pages.
 
 The Travel Planner page was additionally tested with automated browser tests (Chromium, mocked API responses) and together with the Favorites page.
 
@@ -218,11 +225,11 @@ The Travel Planner page was additionally tested with automated browser tests (Ch
 
 | Member | Contribution |
 |--------|--------------|
-| [Name 1] | Country Explorer page: country cards and paging, search, region filter and sorting, details dialog, statistics, results table, largest countries list, favorites button |
-| [Name 2] | Country Comparison page: [describe] |
-| [Name 3] | Weather Dashboard page: city search, current conditions, seven-day forecast table, recent and saved cities, geolocation |
-| [Name 4] | Travel Planner page: destination search and country card, trip form and validation, activities (add, edit, remove, reorder), trips table with create / edit / delete, LocalStorage saving, connection with the shared favorites |
-| [Name 5] | Favorites page: add countries from the API, cards, filtering, status and notes, status overview table, visited list |
+| Ahmed Farouk | Country Explorer page: country cards and paging, search, region filter and sorting, details dialog, statistics, results table, largest countries list, favorites button |
+| Dalia Mostafa | Country Comparison page: add-country form with suggestions and validation, comparison table, removing countries, sorting, show / hide columns |
+| Asmaa Khamis | Weather Dashboard page: city search, current conditions, seven-day forecast table, recent and saved cities, geolocation |
+| Abuelmagd | Travel Planner page: destination search and country card, trip form and validation, activities (add, edit, remove, reorder), trips table with create / edit / delete, LocalStorage saving, connection with the shared favorites |
+| Khaled Elsawy | Favorites page: add countries from the API, cards, filtering, status and notes, status overview table, visited list |
 
 ---
 
@@ -230,7 +237,9 @@ The Travel Planner page was additionally tested with automated browser tests (Ch
 
 - Data is stored in the browser only, so it is not shared between devices or browsers.
 - The REST Countries API needs a key, so the project needs `js/config.js` on each computer (and a published version on GitHub Pages would need another way to provide the key).
-- [Add any other limitation your team finds.]
+- The Compare page keeps its selected countries in memory only, so they are lost when the page is reloaded, and it compares at most 4 countries.
+- The Compare page does not load `js/common.js` yet, so it does not have the dark mode toggle.
+- All pages need an internet connection to load data from the APIs.
 
 ---
 

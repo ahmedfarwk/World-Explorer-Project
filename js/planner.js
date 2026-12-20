@@ -6,9 +6,11 @@
  *
  * LocalStorage keys
  *   "trips"     (this page)  array of trips, see the structure below
- *   "favorites" (shared)     array of country objects, the same objects that
- *                            explore.js saves. This page only reads it and
- *                            adds/removes entries from the country card.
+ *   "favorites" (shared)     array of country objects (see explore.js and
+ *                            favorites.js) with "status" ("want"/"visited")
+ *                            and "note". This page reads it and adds/removes
+ *                            entries from the country card; other entries and
+ *                            fields are never changed.
  *   "theme"     (shared)     handled by common.js
  * sessionStorage key
  *   "planner.countries"      cache of the country list for this browser tab
@@ -36,6 +38,8 @@
     const COUNTRIES_CACHE_KEY = "planner.countries";
     const MAX_ACTIVITIES = 15;
     const MS_PER_DAY = 86400000;
+    const MIN_DATE = "2000-01-01";
+    const MAX_DATE = "2100-12-31";
 
     // Page state
     let allCountries = [];
@@ -43,7 +47,6 @@
     let draftActivities = [];
     let editingTripId = null;
     let editingActivityIndex = null;
-    let draggedIndex = null;
     let tripToDelete = null;
     let toastTimer = null;
     let trips = loadTrips();
@@ -161,6 +164,8 @@
                 typeof item.id !== "number" ||
                 !isIsoDate(item.startDate) ||
                 !isIsoDate(item.endDate) ||
+                item.startDate < MIN_DATE ||
+                item.endDate > MAX_DATE ||
                 item.endDate < item.startDate ||
                 !Array.isArray(item.activities)
             ) {
@@ -366,31 +371,47 @@
 
     /* ---------- Country search ---------- */
 
-    // Returns an error message, or "" when the search text is valid
-    function validateSearch(text) {
-        if (text === "") {
+    // Constraint Validation API: the attributes in the HTML (required,
+    // minlength, pattern) set input.validity, and here each flag is turned
+    // into a friendly message. Returns "" when the input is valid.
+    function getSearchError(input) {
+        const text = input.value.trim();
+
+        if (input.validity.valueMissing || text === "") {
             return "Please enter a country name.";
         }
 
-        if (text.length < 2) {
+        if (input.validity.tooShort || text.length < 2) {
             return "Please enter at least 2 characters.";
         }
 
-        if (!/^[\p{L}\s'.\-()]+$/u.test(text)) {
+        if (input.validity.patternMismatch) {
             return "Country names can only contain letters and spaces.";
         }
 
         return "";
     }
 
+    // Show (or clear) the message under the search field
+    function showSearchError(message) {
+        searchError.textContent = message;
+        searchInput.classList.toggle("invalid", message !== "");
+    }
+
+    // Live feedback: once an error is shown, update it while the user types
+    searchInput.addEventListener("input", function () {
+        if (searchError.textContent !== "") {
+            showSearchError(getSearchError(searchInput));
+        }
+    });
+
     searchForm.addEventListener("submit", function (event) {
         event.preventDefault();
 
         const text = searchInput.value.trim();
-        const message = validateSearch(text);
+        const message = getSearchError(searchInput);
 
-        searchError.textContent = message;
-        searchInput.classList.toggle("invalid", message !== "");
+        showSearchError(message);
 
         if (message !== "") {
             return;
@@ -542,7 +563,10 @@
             ? favorites.filter(function (item) {
                 return !(item && item.code === selectedCountry.code);
             })
-            : favorites.concat([selectedCountry]);
+            : favorites.concat([
+                // Same shape the Favorites page uses for a new country
+                Object.assign({ status: "want", note: "" }, selectedCountry)
+            ]);
 
         if (!writeJson(localStorage, FAVORITES_KEY, updated)) {
             showToast("Could not update your favorites.");
@@ -612,6 +636,84 @@
         renderActivities();
     }
 
+    // Reorder with pointer events (works with mouse, touch and pen).
+    // Press the handle, move up or down, release to drop (the same
+    // pointerdown / pointermove / pointerup loop used in Lecture 7).
+    function enablePointerDrag(handle, item, index) {
+        let startY = 0;
+        let dropIndex = index;
+        let isDragging = false;
+
+        function stopDrag(shouldDrop) {
+            if (!isDragging) {
+                return;
+            }
+
+            isDragging = false;
+            item.style.transform = "";
+            item.classList.remove("dragging");
+
+            Array.from(activityList.children).forEach(function (row) {
+                row.classList.remove("drop-target");
+            });
+
+            if (shouldDrop && dropIndex !== index) {
+                moveActivity(index, dropIndex);
+            }
+        }
+
+        handle.addEventListener("pointerdown", function (event) {
+            if (event.button !== 0) {
+                return;
+            }
+
+            // Stop text selection and the browser's own drag behavior
+            event.preventDefault();
+
+            // Keep receiving pointer events even outside the handle
+            handle.setPointerCapture(event.pointerId);
+
+            isDragging = true;
+            startY = event.clientY;
+            dropIndex = index;
+            item.classList.add("dragging");
+        });
+
+        handle.addEventListener("pointermove", function (event) {
+            if (!isDragging) {
+                return;
+            }
+
+            // The row follows the pointer
+            item.style.transform = "translateY(" + (event.clientY - startY) + "px)";
+
+            // New position = number of other rows that are above the pointer
+            const others = Array.from(activityList.children).filter(function (row) {
+                return row !== item;
+            });
+
+            dropIndex = others.filter(function (row) {
+                const box = row.getBoundingClientRect();
+                return event.clientY > box.top + box.height / 2;
+            }).length;
+
+            others.forEach(function (row, position) {
+                row.classList.toggle(
+                    "drop-target",
+                    position === Math.min(dropIndex, others.length - 1)
+                );
+            });
+        });
+
+        handle.addEventListener("pointerup", function () {
+            stopDrag(true);
+        });
+
+        handle.addEventListener("pointercancel", function () {
+            stopDrag(false);
+        });
+    }
+
     function createSmallButton(text, label, className) {
         const button = document.createElement("button");
 
@@ -652,8 +754,6 @@
         const editButton = createSmallButton("Edit", "Edit " + activity);
         const removeButton = createSmallButton("Remove", "Remove " + activity, "remove");
 
-        item.draggable = editingActivityIndex === null;
-
         handle.className = "drag-handle";
         handle.textContent = "\u2630";
         handle.setAttribute("aria-hidden", "true");
@@ -685,37 +785,7 @@
             renderActivities();
         });
 
-        // Drag and drop to reorder
-        item.addEventListener("dragstart", function (event) {
-            draggedIndex = index;
-            item.classList.add("dragging");
-            event.dataTransfer.effectAllowed = "move";
-            event.dataTransfer.setData("text/plain", String(index));
-        });
-
-        item.addEventListener("dragover", function (event) {
-            event.preventDefault();
-            item.classList.add("drag-over");
-        });
-
-        item.addEventListener("dragleave", function () {
-            item.classList.remove("drag-over");
-        });
-
-        item.addEventListener("drop", function (event) {
-            event.preventDefault();
-
-            if (draggedIndex !== null) {
-                moveActivity(draggedIndex, index);
-            }
-
-            draggedIndex = null;
-        });
-
-        item.addEventListener("dragend", function () {
-            draggedIndex = null;
-            item.classList.remove("dragging");
-        });
+        enablePointerDrag(handle, item, index);
 
         buttons.append(upButton, downButton, editButton, removeButton);
         item.append(handle, text, buttons);
@@ -791,6 +861,25 @@
         endInput.min = startInput.value;
     });
 
+    // Turn the validity flags of a date input into a friendly message
+    function getDateError(input, label) {
+        if (input.validity.valueMissing || input.validity.badInput) {
+            return "Please choose a valid " + label + " date.";
+        }
+
+        if (input.validity.rangeUnderflow) {
+            return label === "end"
+                ? "The end date cannot be before the start date."
+                : "Please choose a date from the year 2000 onwards.";
+        }
+
+        if (input.validity.rangeOverflow) {
+            return "Please choose a date before the year 2101.";
+        }
+
+        return "";
+    }
+
     // Returns an error message, or "" when the trip is valid
     function validateTrip() {
         startInput.classList.remove("invalid");
@@ -800,19 +889,21 @@
             return "Please search for a country and select it first.";
         }
 
-        if (!isIsoDate(startInput.value)) {
+        // The end date can never be earlier than the start date
+        endInput.min = startInput.value || MIN_DATE;
+
+        const startMessage = getDateError(startInput, "start");
+
+        if (startMessage !== "") {
             startInput.classList.add("invalid");
-            return "Please choose a valid start date.";
+            return startMessage;
         }
 
-        if (!isIsoDate(endInput.value)) {
-            endInput.classList.add("invalid");
-            return "Please choose a valid end date.";
-        }
+        const endMessage = getDateError(endInput, "end");
 
-        if (endInput.value < startInput.value) {
+        if (endMessage !== "") {
             endInput.classList.add("invalid");
-            return "The end date cannot be before the start date.";
+            return endMessage;
         }
 
         if (editingActivityIndex !== null) {
@@ -904,7 +995,7 @@
         draftActivities = [];
 
         tripForm.reset();
-        endInput.min = "";
+        endInput.min = MIN_DATE;
         startInput.classList.remove("invalid");
         endInput.classList.remove("invalid");
         tripError.textContent = "";

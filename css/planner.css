@@ -440,23 +440,27 @@
     animation: fadeIn 0.3s ease;
 }
 
-.activity-item[draggable="true"] {
-    cursor: grab;
-}
-
 .activity-item.dragging {
-    opacity: 0.4;
-    transform: scale(0.98);
+    position: relative;
+    z-index: 5;
+    opacity: 0.9;
+    box-shadow: var(--shadow);
+    transition: none;
+    animation: none;
 }
 
-.activity-item.drag-over {
+.activity-item.drop-target {
     border-color: var(--accent);
     border-style: dashed;
 }
 
+/* touch-action: none lets a finger drag the handle without scrolling */
 .drag-handle {
+    padding: 6px 4px;
     color: var(--muted);
+    cursor: grab;
     user-select: none;
+    touch-action: none;
 }
 
 .activity-text {

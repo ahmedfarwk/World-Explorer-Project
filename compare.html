@@ -1,68 +1,237 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Compare Countries</title>
-  <link rel="stylesheet" href="css/global.css">
-  <link rel="stylesheet" href="css/compare.css">
-  <script src="js/compare.js" defer></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Compare up to four countries side by side: capital, region, population and area.">
+
+    <title>World Explorer | Compare</title>
+
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/compare.css">
+
+    <script src="js/common.js" defer></script>
+    <script src="js/compare.js" defer></script>
 </head>
+
 <body>
-  <header id="top">
-    <h1>World Explorer</h1>
-    <nav>
-      <a href="index.html">Explore</a>
-      <a href="compare.html">Compare</a>
-      <a href="weather.html">Weather</a>
-      <a href="planner.html">Planner</a>
-      <a href="favorites.html">Favorites</a>
-    </nav>
-  </header>
 
-  <main>
-    <section class="panel">
-      <div class="top-bar">
-        <h2>Compare countries</h2>
-        <form id="addForm">
-          <input type="text" id="countryName" list="options" placeholder="Type to add country" autofocus>
-          <datalist id="options"></datalist>
-          <input type="submit" id="addButton" value="Add">
-        </form>
-      </div>
+    <!-- Header and Navigation -->
+    <header class="header">
+        <nav class="navbar container" aria-label="Main navigation">
 
-      <ul class="toggles">
-        <li><label><input type="checkbox" value="flag" checked> Flag</label></li>
-        <li><label><input type="checkbox" value="capital" checked> Capital</label></li>
-        <li><label><input type="checkbox" value="region" checked> Region</label></li>
-        <li><label><input type="checkbox" value="population" checked> Population</label></li>
-        <li><label><input type="checkbox" value="area" checked> Area</label></li>
-      </ul>
+            <a href="index.html" class="logo">World Explorer</a>
 
-      <p id="error"></p>
-      <p id="status">Loading data, please wait...</p>
+            <ul class="nav-links">
+                <li><a href="index.html">Explore</a></li>
+                <li>
+                    <a href="compare.html" class="active" aria-current="page">Compare</a>
+                </li>
+                <li><a href="weather.html">Weather</a></li>
+                <li><a href="planner.html">Travel Planner</a></li>
+                <li><a href="favorites.html">Favorites</a></li>
+            </ul>
 
-      <div class="table-box">
-        <table>
-          <thead>
-            <tr>
-              <th class="flag">Flag</th>
-              <th>Country <button data-key="name" data-order="1">&#9650;</button><button data-key="name" data-order="-1">&#9660;</button></th>
-              <th class="capital">Capital <button data-key="capital" data-order="1">&#9650;</button><button data-key="capital" data-order="-1">&#9660;</button></th>
-              <th class="region">Region <button data-key="region" data-order="1">&#9650;</button><button data-key="region" data-order="-1">&#9660;</button></th>
-              <th class="population">Population <button data-key="population" data-order="1">&#9650;</button><button data-key="population" data-order="-1">&#9660;</button></th>
-              <th class="area">Area <button data-key="area" data-order="1">&#9650;</button><button data-key="area" data-order="-1">&#9660;</button></th>
-              <th></th>
-            </tr>
-          </thead>
-          <tbody id="tableBody"></tbody>
-        </table>
-      </div>
-      <p id="empty">No countries selected yet.</p>
-      <a href="#top">Back to the top</a>
-    </section>
-  </main>
+            <button type="button" id="theme-toggle">Dark Mode</button>
 
-  <footer>Data: countries.dev | Flags: flagcdn.com</footer>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- Page Heading -->
+        <section class="page-hero">
+            <div class="container">
+                <h1>Compare Countries</h1>
+                <p>Put up to four countries side by side and compare their capital, region, population and area.</p>
+                <a href="#compare-section" class="primary-btn">Start Comparing</a>
+                <a href="#table-section" class="secondary-btn">View Table</a>
+            </div>
+        </section>
+
+        <!-- Summary -->
+        <section class="summary container" aria-label="Comparison summary">
+            <article class="stat-card">
+                <h3 id="count-selected">0 / 4</h3>
+                <p>Countries Selected</p>
+            </article>
+            <article class="stat-card">
+                <h3 id="total-population">--</h3>
+                <p>Combined Population</p>
+            </article>
+            <article class="stat-card">
+                <h3 id="largest-country">--</h3>
+                <p>Largest by Area</p>
+            </article>
+        </section>
+
+        <!-- Add a country -->
+        <section id="compare-section" class="panel container">
+            <h2>Add a Country</h2>
+            <p class="muted">Type a country name, choose it from the suggestions and press Add.</p>
+
+            <form id="add-form" class="inline-form" novalidate>
+                <div class="form-group">
+                    <label for="country-name">Country Name</label>
+
+                    <input type="text" id="country-name" name="country" list="country-options"
+                        placeholder="Enter country name" required minlength="2" maxlength="60"
+                        autocomplete="off" aria-describedby="add-error">
+
+                    <datalist id="country-options">
+                        <!-- Options are added using JavaScript -->
+                    </datalist>
+
+                    <small id="add-error" class="error-message" aria-live="polite"></small>
+                </div>
+
+                <button type="submit" id="add-btn" class="primary-btn">Add</button>
+                <button type="button" id="clear-btn" class="secondary-btn">Clear All</button>
+            </form>
+
+            <!-- Quick-pick buttons for the countries saved in the favorites -->
+            <div id="favorites-picks" hidden>
+                <h3>Pick from Your Favorites</h3>
+                <p class="muted">Countries you saved on the <a href="favorites.html">Favorites</a> page.</p>
+                <div id="favorites-buttons" class="quick-picks">
+                    <!-- Buttons are added using JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Comparison table -->
+        <section id="table-section" class="panel container">
+            <div class="table-heading">
+                <div>
+                    <h2>Comparison Table</h2>
+                    <p class="muted" id="table-info" aria-live="polite">No countries selected yet.</p>
+                </div>
+
+                <!-- Show / hide columns -->
+                <fieldset class="toggles">
+                    <legend>Show columns</legend>
+                    <ul>
+                        <li><label><input type="checkbox" value="flag" checked> Flag</label></li>
+                        <li><label><input type="checkbox" value="capital" checked> Capital</label></li>
+                        <li><label><input type="checkbox" value="region" checked> Region</label></li>
+                        <li><label><input type="checkbox" value="population" checked> Population</label></li>
+                        <li><label><input type="checkbox" value="area" checked> Area</label></li>
+                    </ul>
+                </fieldset>
+            </div>
+
+            <!-- Loading State -->
+            <div id="loading-state" class="state-box" role="status">
+                <div class="spinner"></div>
+                <p>Loading countries...</p>
+            </div>
+
+            <!-- Error State -->
+            <div id="error-state" class="state-box" role="alert" hidden>
+                <h3>Unable to Load Countries</h3>
+                <p id="api-error-message">Please check your internet connection and try again.</p>
+                <button type="button" id="retry-btn" class="primary-btn">Try Again</button>
+            </div>
+
+            <!-- Empty State -->
+            <div id="empty-state" class="state-box" role="status" hidden>
+                <h3>No Countries Selected</h3>
+                <p>Add a country above to start the comparison, or browse the
+                    <a href="index.html">Explore</a> page for ideas.</p>
+            </div>
+
+            <div id="table-wrapper" class="table-wrapper" hidden>
+                <table>
+                    <caption>Selected countries (best values are highlighted)</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col" data-column="flag">Flag</th>
+                            <th scope="col">
+                                Country
+                                <span class="sort-buttons">
+                                    <button type="button" data-key="name" data-order="1" aria-label="Sort by country, ascending">&#9650;</button>
+                                    <button type="button" data-key="name" data-order="-1" aria-label="Sort by country, descending">&#9660;</button>
+                                </span>
+                            </th>
+                            <th scope="col" data-column="capital">
+                                Capital
+                                <span class="sort-buttons">
+                                    <button type="button" data-key="capital" data-order="1" aria-label="Sort by capital, ascending">&#9650;</button>
+                                    <button type="button" data-key="capital" data-order="-1" aria-label="Sort by capital, descending">&#9660;</button>
+                                </span>
+                            </th>
+                            <th scope="col" data-column="region">
+                                Region
+                                <span class="sort-buttons">
+                                    <button type="button" data-key="region" data-order="1" aria-label="Sort by region, ascending">&#9650;</button>
+                                    <button type="button" data-key="region" data-order="-1" aria-label="Sort by region, descending">&#9660;</button>
+                                </span>
+                            </th>
+                            <th scope="col" data-column="population">
+                                Population
+                                <span class="sort-buttons">
+                                    <button type="button" data-key="population" data-order="1" aria-label="Sort by population, ascending">&#9650;</button>
+                                    <button type="button" data-key="population" data-order="-1" aria-label="Sort by population, descending">&#9660;</button>
+                                </span>
+                            </th>
+                            <th scope="col" data-column="area">
+                                Area
+                                <span class="sort-buttons">
+                                    <button type="button" data-key="area" data-order="1" aria-label="Sort by area, ascending">&#9650;</button>
+                                    <button type="button" data-key="area" data-order="-1" aria-label="Sort by area, descending">&#9660;</button>
+                                </span>
+                            </th>
+                            <th scope="col"><span class="visually-hidden">Remove</span></th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="table-body">
+                        <!-- Rows are added using JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Notification -->
+    <div id="toast" class="toast" role="status" hidden></div>
+
+    <!-- Footer -->
+    <footer class="footer">
+
+        <div class="container footer-content">
+
+            <div>
+                <h3>World Explorer</h3>
+                <p>A web application for exploring countries and discovering information about the world.</p>
+            </div>
+
+            <div>
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#compare-section">Add a Country</a></li>
+                    <li><a href="#table-section">Comparison Table</a></li>
+                    <li><a href="index.html">Explore Countries</a></li>
+                    <li><a href="favorites.html">Favorites</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h3>Data Source</h3>
+                <a href="https://countries.dev/" target="_blank" rel="noopener noreferrer">Countries.dev API</a>
+                <p>Flags: <a href="https://flagcdn.com/" target="_blank" rel="noopener noreferrer">FlagCDN</a></p>
+                <p>Web Programming Course Project</p>
+            </div>
+
+        </div>
+
+        <p class="copyright">&copy; 2026 World Explorer. All rights reserved.</p>
+
+    </footer>
+
 </body>
+
 </html>

@@ -52,10 +52,14 @@ The five pages work together through the browser's LocalStorage. For example, a 
 ### 2. Country Comparison (`compare.html`)
 - Add countries with a form: type a name (suggestions come from a `datalist` filled by the API) and press *Add*.
 - Validation with friendly messages: at least 2 letters, no result, more than one match, country already added, and a maximum of 4 countries.
-- Dynamic comparison table with flag, capital, region, population and area; countries can be removed one by one.
+- Dynamic comparison table with flag, capital, region, population and area; countries can be removed one by one or all at once.
+- The highest population and area are highlighted, and three summary cards show the selected countries, their combined population and the largest country.
+- Quick-pick buttons for the countries saved in the favorites; countries that are in the favorites get a *Favorite* badge in the table.
+- The selected countries are saved in LocalStorage, so they stay after reloading the page.
 - Sort the table by any column (ascending or descending).
 - Check boxes to show or hide table columns.
-- Loading, error and empty states.
+- Same header, dark mode, page heading, footer and notifications as the other pages.
+- Loading, error (with a *Try Again* button) and empty states.
 
 ### 3. Weather Dashboard (`weather.html`)
 - Search for a city (validated); the city is found with the Open-Meteo Geocoding API.
@@ -167,8 +171,9 @@ The pages share data through LocalStorage, so the key names are fixed:
 | Key | Used by | Content |
 |-----|---------|---------|
 | `theme` | All pages (`common.js`) | `"dark"` or `"light"` |
-| `favorites` | Explore, Favorites, Travel Planner | Array of countries. Each country has `code`, `name`, `officialName`, `capital`, `region`, `subregion`, `population`, `area`, `flag`, `flagAlt`, `languages`, `currencies`, and the Favorites page adds `status` (`"want"` or `"visited"`) and `note` |
+| `favorites` | Explore, Favorites, Travel Planner, Compare (read only) | Array of countries. Each country has `code`, `name`, `officialName`, `capital`, `region`, `subregion`, `population`, `area`, `flag`, `flagAlt`, `languages`, `currencies`, and the Favorites page adds `status` (`"want"` or `"visited"`) and `note` |
 | `trips` | Travel Planner | Array of trips (see below) |
+| `compareCountries` | Compare | Array of the country codes (`alpha2Code`) in the comparison table |
 | `recentCities` | Weather | Recently searched cities |
 | `savedCities` | Weather | Saved cities |
 | `planner.countries` (sessionStorage) | Travel Planner | Cached country list for the current tab |
@@ -237,8 +242,7 @@ The Travel Planner page was additionally tested with automated browser tests (Ch
 
 - Data is stored in the browser only, so it is not shared between devices or browsers.
 - The REST Countries API needs a key, so the project needs `js/config.js` on each computer (and a published version on GitHub Pages would need another way to provide the key).
-- The Compare page keeps its selected countries in memory only, so they are lost when the page is reloaded, and it compares at most 4 countries.
-- The Compare page does not load `js/common.js` yet, so it does not have the dark mode toggle.
+- The Compare page compares at most 4 countries, and it finds the favorite countries by name because Countries.dev does not return the 3-letter code used in the favorites.
 - All pages need an internet connection to load data from the APIs.
 
 ---
